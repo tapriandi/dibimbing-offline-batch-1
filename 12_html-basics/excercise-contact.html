@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami & Daftar Klien — TechStart</title>
+  <link rel="stylesheet" href="style-contact.css">
+</head>
+
+<body>
+
+  <header>
+    <strong>🚀 TechStart</strong>
+    <nav>
+      <ul>
+        <li><a href="excercise-homepage.html">Home</a></li>
+        <li><a href="#">Layanan</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =================== CONTACT FORM =================== -->
+    <section>
+      <h1>Hubungi Kami</h1>
+      <p>Isi formulir di bawah dan tim kami akan segera menghubungi kamu.</p>
+
+      <form action="/submit-contact" method="POST">
+
+        <fieldset>
+          <legend>Informasi Pribadi</legend>
+
+          <div>
+            <label for="nama">Nama Lengkap *</label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama lengkap kamu"
+              required
+              minlength="3"
+              maxlength="100"
+              autocomplete="name"
+            >
+          </div>
+
+          <div>
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="nama@domain.com"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <div>
+            <label for="phone">Nomor Telepon</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="08xxxxxxxxxx"
+              pattern="08[0-9]{8,11}"
+              title="Nomor harus diawali 08 dan terdiri dari 10-13 digit"
+              autocomplete="tel"
+            >
+          </div>
+
+        </fieldset>
+
+        <fieldset>
+          <legend>Detail Pesan</legend>
+
+          <div>
+            <label for="subjek">Subjek *</label>
+            <select id="subjek" name="subjek" required>
+              <option value="">-- Pilih Subjek --</option>
+              <option value="pertanyaan">Pertanyaan Umum</option>
+              <option value="demo">Request Demo Produk</option>
+              <option value="kerjasama">Proposal Kerjasama</option>
+              <option value="keluhan">Keluhan / Feedback</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pesan">Pesan *</label>
+            <textarea
+              id="pesan"
+              name="pesan"
+              rows="6"
+              placeholder="Ceritakan kebutuhan atau pertanyaan kamu..."
+              required
+              minlength="20"
+              maxlength="1000"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="attachment">Lampiran (opsional)</label>
+            <input
+              type="file"
+              id="attachment"
+              name="attachment"
+              accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+              multiple
+            >
+            <small>Format: PDF, JPG, PNG, DOC. Maksimal 5MB per file.</small>
+          </div>
+
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferensi</legend>
+
+          <p>Bagaimana kamu ingin kami menghubungi kamu?</p>
+
+          <div>
+            <input type="radio" id="via-email" name="contact_via" value="email" checked>
+            <label for="via-email">Email</label>
+
+            <input type="radio" id="via-phone" name="contact_via" value="phone">
+            <label for="via-phone">Telepon</label>
+
+            <input type="radio" id="via-wa" name="contact_via" value="whatsapp">
+            <label for="via-wa">WhatsApp</label>
+          </div>
+
+          <div>
+            <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+            <label for="newsletter">
+              Saya ingin menerima newsletter dan update terbaru dari TechStart
+            </label>
+          </div>
+
+          <div>
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">
+              Saya menyetujui <a href="#">Kebijakan Privasi</a> dan
+              <a href="#">Syarat & Ketentuan</a> TechStart *
+            </label>
+          </div>
+
+        </fieldset>
+
+        <div>
+          <button type="submit">Kirim Pesan</button>
+          <button type="reset">Reset Form</button>
+        </div>
+
+        <p><small>* Field wajib diisi</small></p>
+
+      </form>
+    </section>
+
+    <!-- =================== CLIENT TABLE =================== -->
+    <section>
+      <h2>Daftar Klien Kami</h2>
+
+      <table>
+        <caption>Data Klien TechStart per Februari 2026</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            <th scope="col">Nama Klien</th>
+            <th scope="col">Industri</th>
+            <th scope="col">Kota</th>
+            <th scope="col">Bergabung</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- E-Commerce group: rowspan 2 -->
+          <tr>
+            <td>1</td>
+            <td>PT Belanja Nusantara</td>
+            <td rowspan="2">E-Commerce</td>
+            <td>Jakarta</td>
+            <td>Januari 2024</td>
+            <td>Aktif</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>CV Toko Digital</td>
+            <!-- Industri di-merge dengan baris atas -->
+            <td>Bandung</td>
+            <td>Maret 2024</td>
+            <td>Aktif</td>
+          </tr>
+
+          <!-- Fintech group: rowspan 2 -->
+          <tr>
+            <td>3</td>
+            <td>PT FinTech Maju</td>
+            <td rowspan="2">Fintech</td>
+            <td>Jakarta</td>
+            <td>Juli 2023</td>
+            <td>Aktif</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Koperasi Digital Sejahtera</td>
+            <!-- Industri di-merge dengan baris atas -->
+            <td>Surabaya</td>
+            <td>Oktober 2023</td>
+            <td>Aktif</td>
+          </tr>
+
+          <!-- Healthcare: sendiri -->
+          <tr>
+            <td>5</td>
+            <td>RS Sehat Selalu</td>
+            <td>Healthcare</td>
+            <td>Medan</td>
+            <td>Agustus 2022</td>
+            <td>Aktif</td>
+          </tr>
+
+          <!-- Pendidikan group: rowspan 2 -->
+          <tr>
+            <td>6</td>
+            <td>Yayasan Belajar Pintar</td>
+            <td rowspan="2">Pendidikan</td>
+            <td>Yogyakarta</td>
+            <td>Februari 2023</td>
+            <td>Aktif</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>PT EduTech Indonesia</td>
+            <!-- Industri di-merge dengan baris atas -->
+            <td>Jakarta</td>
+            <td>Mei 2024</td>
+            <td>Tidak Aktif</td>
+          </tr>
+
+          <!-- Logistik: sendiri -->
+          <tr>
+            <td>8</td>
+            <td>CV Kirim Cepat</td>
+            <td>Logistik</td>
+            <td>Semarang</td>
+            <td>November 2024</td>
+            <td>Aktif</td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td colspan="5">Total Klien Aktif</td>
+            <td>7 dari 8</td>
+          </tr>
+        </tfoot>
+      </table>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 TechStart. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+header strong {
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  color: #38bdf8;
+}
+
+header nav ul {
+  display: flex;
+  gap: 1.5rem;
+}
+
+header nav a {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+header nav a:hover {
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+/* ===== BANNER IMAGE ===== */
+#banner {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#banner img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== HERO SECTION ===== */
+#hero {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0ea5e9 100%);
+  color: #f1f5f9;
+}
+
+#hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  line-height: 1.3;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#hero p {
+  font-size: 1.1rem;
+  color: #bae6fd;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+#hero a {
+  display: inline-block;
+  margin: 0.4rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#hero a:first-of-type {
+  background-color: #0ea5e9;
+  color: #fff;
+}
+
+#hero a:last-of-type {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+#hero a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ===== FEATURES SECTION ===== */
+#features {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+#features h2 {
+  font-size: 2rem;
+  margin-bottom: 3rem;
+  color: #0f172a;
+}
+
+#features > article {
+  display: inline-block;
+  vertical-align: top;
+  width: 280px;
+  margin: 0.8rem;
+  padding: 2rem 1.5rem;
+  background-color: #f1f5f9;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#features > article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+#features article h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: #0f172a;
+}
+
+#features article p {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* ===== STATS SECTION ===== */
+#stats {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #0ea5e9, #0f172a);
+  color: #fff;
+}
+
+#stats h2 {
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+#stats > div {
+  display: inline-block;
+  margin: 1rem 2rem;
+  vertical-align: top;
+}
+
+#stats strong {
+  display: block;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #bae6fd;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+#stats p {
+  font-size: 1rem;
+  color: #e0f2fe;
+  letter-spacing: 0.5px;
+}
+
+/* ===== VIDEO SECTION ===== */
+#video {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+#video h2 {
+  font-size: 2rem;
+  color: #0f172a;
+  margin-bottom: 0.8rem;
+}
+
+#video > p {
+  color: #64748b;
+  margin-bottom: 2.5rem;
+}
+
+.video-wrapper {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ===== TEAM SECTION ===== */
+#team {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: #f8fafc;
+}
+
+#team h2 {
+  font-size: 2rem;
+  margin-bottom: 3rem;
+  color: #0f172a;
+}
+
+#team > article {
+  display: inline-block;
+  vertical-align: top;
+  width: 220px;
+  margin: 0.8rem;
+  padding: 2rem 1.2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+#team > article:hover {
+  transform: translateY(-4px);
+}
+
+#team img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  object-fit: cover;
+  border: 3px solid #0ea5e9;
+}
+
+#team article h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.3rem;
+}
+
+#team article p:first-of-type {
+  font-size: 0.85rem;
+  color: #0ea5e9;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+#team article p:last-of-type {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ===== CONTACT SECTION ===== */
+#contact {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #f1f5f9;
+}
+
+#contact > p {
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  color: #94a3b8;
+}
+
+#contact ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+#contact li {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+#contact a {
+  color: #38bdf8;
+  transition: color 0.2s;
+}
+
+#contact a:hover {
+  color: #7dd3fc;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background-color: #020617;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+footer nav ul {
+  display: flex;
+  gap: 1.2rem;
+}
+
+footer nav a {
+  color: #64748b;
+  transition: color 0.2s;
+}
+
+footer nav a:hover {
+  color: #38bdf8;
+}

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise: CSS Layout — Professional & Responsive Website</title>
+  <style>
+    /*
+    ============================================================
+    EXERCISE: CSS LAYOUT
+    Batch 1 | Bootcamp Full Stack Web Developer
+    ============================================================
+
+    INSTRUKSI:
+    Buat halaman website profesional dan responsif menggunakan
+    teknik CSS Layout yang sudah dipelajari:
+    - Box Model
+    - Display & Position
+    - Flexbox
+    - CSS Grid
+    - Media Query (BONUS)
+
+    Baca komentar TODO pada setiap bagian.
+    Jangan ubah HTML — hanya tulis CSS!
+    ============================================================
+    */
+
+    /* =========================================================
+       SECTION 1 — RESET & CSS VARIABLES
+       Wajib diisi agar layout konsisten
+       ========================================================= */
+
+    *, *::before, *::after {
+      /* TODO 1: Terapkan box model yang benar agar
+         width/height include padding + border */
+
+    }
+
+    :root {
+      /* TODO 2: Definisikan CSS variables berikut:
+         --primary: warna biru (pilih sendiri, misal #2563EB)
+         --primary-dark: varian lebih gelap
+         --text: warna teks utama (gelap)
+         --text-muted: warna teks sekunder (abu)
+         --bg: background putih/terang
+         --bg-secondary: background abu muda
+         --border: warna border (abu terang)
+         --radius: border radius standar (misal 8px)
+         --shadow: box shadow standar
+      */
+
+    }
+
+    body {
+      /* TODO 3: Set font-family, font-size, line-height,
+         color, dan background menggunakan var() */
+
+    }
+
+    /* =========================================================
+       SECTION 2 — STICKY NAVBAR
+       Navbar harus sticky di atas saat scroll.
+       Layout: [Logo] ←→ [Menu Links] ←→ [Button]
+       ========================================================= */
+
+    .navbar {
+      /* TODO 4: Buat navbar menggunakan Flexbox
+         - justify: space-between
+         - align: center
+         - tinggi: 64px, padding kiri-kanan: 32px
+         - background: putih, border-bottom
+         - position: sticky, top: 0, z-index: 100 */
+
+    }
+
+    .navbar-logo {
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      /* TODO 5: Set warna logo menggunakan var(--primary) */
+
+    }
+
+    .navbar-links {
+      /* TODO 6: Buat menu horizontal dengan Flexbox
+         - list-style: none
+         - gap: 32px */
+
+    }
+
+    .navbar-links a {
+      text-decoration: none;
+      font-size: 15px;
+      /* TODO 7: Set warna teks muted, tambah transition */
+
+    }
+
+    .navbar-links a:hover {
+      /* TODO 8: Set warna saat hover ke var(--primary) */
+
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary {
+      /* TODO 9: Background var(--primary), color putih */
+
+    }
+
+    .btn-primary:hover {
+      /* TODO 10: Background var(--primary-dark),
+         transform: translateY(-1px) */
+
+    }
+
+    .btn-outline {
+      /* TODO 11: Background transparan, border 1px solid var(--border),
+         color var(--text) */
+
+    }
+
+    /* =========================================================
+       SECTION 3 — HERO SECTION
+       Layout 2 kolom: teks di kiri, visual di kanan
+       Min-height seluruh layar (minus navbar)
+       ========================================================= */
+
+    .hero {
+      /* TODO 12: Buat layout Grid 2 kolom (1fr 1fr)
+         - align-items: center
+         - gap: 64px
+         - min-height: calc(100vh - 64px)
+         - padding: 80px 48px
+         - max-width: 1200px, margin: 0 auto */
+
+    }
+
+    .hero-content {}
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      /* TODO 13: Set background #EFF6FF, border 1px solid #BFDBFE,
+         color var(--primary) */
+
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      /* TODO 14: Set color var(--text) */
+
+    }
+
+    .hero-title .highlight {
+      /* TODO 15: Buat gradient text menggunakan:
+         background: linear-gradient(135deg, var(--primary), #7C3AED)
+         -webkit-background-clip: text
+         -webkit-text-fill-color: transparent
+         background-clip: text */
+
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+      /* TODO 16: Set color var(--text-muted) */
+
+    }
+
+    .hero-buttons {
+      /* TODO 17: Gunakan Flexbox, gap 16px, align-items center */
+
+    }
+
+    .hero-visual {
+      border-radius: 24px;
+      padding: 40px;
+      /* TODO 18: Set background linear-gradient(135deg, #EFF6FF, #F5F3FF)
+         tambahkan box-shadow yang menarik */
+
+    }
+
+    /* Stats di dalam hero-visual */
+    .stats-grid {
+      /* TODO 19: Gunakan CSS Grid 2 kolom, gap 16px */
+
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      /* TODO 20: Tambahkan box-shadow ringan */
+
+    }
+
+    .stat-box .number {
+      font-size: 28px;
+      font-weight: 800;
+      /* TODO 21: Set color var(--primary) */
+
+    }
+
+    .stat-box .label {
+      font-size: 13px;
+      margin-top: 4px;
+      /* TODO 22: Set color var(--text-muted) */
+
+    }
+
+    /* =========================================================
+       SECTION 4 — FEATURES SECTION
+       3 kartu fitur dalam grid
+       ========================================================= */
+
+    .features {
+      padding: 96px 48px;
+      background: var(--bg-secondary);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      /* TODO 23: Set color var(--primary) */
+
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      margin-bottom: 16px;
+      /* TODO 24: Set color var(--text) */
+
+    }
+
+    .section-desc {
+      font-size: 17px;
+      max-width: 560px;
+      margin: 0 auto;
+      /* TODO 25: Set color var(--text-muted), line-height 1.7 */
+
+    }
+
+    .features-grid {
+      /* TODO 26: CSS Grid dengan repeat(auto-fill, minmax(280px, 1fr))
+         gap: 32px, max-width: 1200px, margin: 0 auto */
+
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      /* TODO 27: Tambahkan border 1px solid var(--border)
+         dan box-shadow ringan */
+
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      /* TODO 28: Set background #EFF6FF */
+
+    }
+
+    .feature-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      /* TODO 29: Set color var(--text) */
+
+    }
+
+    .feature-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      /* TODO 30: Set color var(--text-muted) */
+
+    }
+
+    /* =========================================================
+       SECTION 5 — PRICING SECTION
+       3 kartu pricing dalam baris
+       ========================================================= */
+
+    .pricing {
+      padding: 96px 48px;
+      background: var(--bg);
+    }
+
+    .pricing-grid {
+      /* TODO 31: Gunakan Flexbox, gap: 24px, justify-content: center
+         flex-wrap: wrap, max-width: 1100px, margin: 0 auto */
+
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 32px;
+      /* TODO 32: Set flex: 1 1 280px, max-width: 360px
+         border: 1px solid var(--border)
+         Tambahkan transition untuk hover */
+
+    }
+
+    .pricing-card:hover {
+      /* TODO 33: transform: translateY(-4px)
+         box-shadow lebih besar saat hover */
+
+    }
+
+    .pricing-card.featured {
+      /* TODO 34: Beri highlight khusus:
+         border: 2px solid var(--primary)
+         box-shadow: 0 20px 60px rgba(37,99,235,0.15) */
+
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      /* TODO 35: Set background var(--primary), color white */
+
+    }
+
+    .plan-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      /* TODO 36: Set color var(--text) */
+
+    }
+
+    .plan-price {
+      margin-bottom: 8px;
+    }
+
+    .plan-price .amount {
+      font-size: 40px;
+      font-weight: 800;
+      /* TODO 37: Set color var(--primary) */
+
+    }
+
+    .plan-price .period {
+      font-size: 15px;
+      /* TODO 38: Set color var(--text-muted) */
+
+    }
+
+    .plan-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      /* TODO 39: Set color var(--text-muted) */
+
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      /* TODO 40: Set color var(--text) */
+
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      /* TODO 41: Set color var(--primary), font-weight bold */
+
+    }
+
+    /* =========================================================
+       SECTION 6 — TESTIMONIALS
+       3 testimonial cards dengan quote styling
+       ========================================================= */
+
+    .testimonials {
+      padding: 96px 48px;
+      background: var(--bg-secondary);
+    }
+
+    .testimonials-grid {
+      /* TODO 42: CSS Grid 3 kolom (repeat(3, 1fr))
+         gap: 32px, max-width: 1200px, margin: 0 auto */
+
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      /* TODO 43: Set border 1px solid var(--border)
+         position: relative */
+
+    }
+
+    .quote-mark {
+      font-size: 64px;
+      line-height: 1;
+      margin-bottom: 8px;
+      /* TODO 44: Set color #EFF6FF (quote mark dekoratif) */
+
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      /* TODO 45: Set color var(--text), font-style italic */
+
+    }
+
+    .testimonial-author {
+      /* TODO 46: Gunakan Flexbox, align-items: center, gap: 12px */
+
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+      flex-shrink: 0;
+      /* TODO 47: Set background var(--primary) */
+
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 15px;
+      /* TODO 48: Set color var(--text) */
+
+    }
+
+    .author-role {
+      font-size: 13px;
+      /* TODO 49: Set color var(--text-muted) */
+
+    }
+
+    /* =========================================================
+       SECTION 7 — FOOTER
+       4 kolom: logo+desc | navigasi x3
+       + baris copyright di bawah
+       ========================================================= */
+
+    .footer {
+      background: #111827;
+      color: white;
+      padding: 64px 48px 0;
+    }
+
+    .footer-grid {
+      /* TODO 50: CSS Grid 4 kolom: 2fr 1fr 1fr 1fr
+         gap: 48px, max-width: 1200px, margin: 0 auto
+         padding-bottom: 48px
+         border-bottom: 1px solid #374151 */
+
+    }
+
+    .footer-brand .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand .logo span {
+      /* TODO 51: Set color var(--primary) */
+
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #9CA3AF;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      color: #9CA3AF;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: white; }
+
+    .footer-bottom {
+      /* TODO 52: Gunakan Flexbox, justify-content: space-between
+         align-items: center, padding: 24px 0
+         max-width: 1200px, margin: 0 auto */
+
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: #6B7280;
+    }
+
+    .social-links {
+      /* TODO 53: Gunakan Flexbox, gap: 12px */
+
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #1F2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9CA3AF;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-link:hover { background: var(--primary); color: white; }
+
+    /* =========================================================
+       BONUS — RESPONSIVE (Media Queries)
+       Tambahkan ini jika sudah selesai bagian wajib!
+       ========================================================= */
+
+    /* TODO 54 (BONUS): Tablet — max-width: 1024px
+       - .hero: ubah grid ke 1 kolom, kurangi padding
+       - .features-grid: 2 kolom
+       - .testimonials-grid: 2 kolom
+       - .footer-grid: 2 kolom
+    */
+
+    /* TODO 55 (BONUS): Mobile — max-width: 768px
+       - .navbar: sembunyikan .navbar-links
+       - .hero: padding lebih kecil, hero-visual full width
+       - .pricing-grid: 1 kolom
+       - .testimonials-grid: 1 kolom
+       - .footer-grid: 1 kolom
+       - .footer-bottom: flex-direction column, text-align center
+    */
+
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">code<span style="color:inherit">camp</span></a>
+
+    <ul class="navbar-links">
+      <li><a href="#features">Fitur</a></li>
+      <li><a href="#pricing">Harga</a></li>
+      <li><a href="#testimonials">Alumni</a></li>
+      <li><a href="#footer">Tentang</a></li>
+    </ul>
+
+    <div style="display:flex; gap:12px;">
+      <a href="#" class="btn btn-outline">Masuk</a>
+      <a href="#" class="btn btn-primary">Daftar Gratis</a>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Batch 1 · 2026 · Dibuka!</div>
+
+      <h1 class="hero-title">
+        Kuasai <span class="highlight">Full Stack<br>Web Development</span><br>
+        dalam 3 Bulan
+      </h1>
+
+      <p class="hero-desc">
+        Program bootcamp intensif dengan kurikulum yang dirancang langsung
+        oleh praktisi industri. Dari HTML, CSS, JavaScript, React hingga
+        deploy ke production — semua dalam satu program.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Mulai Sekarang →</a>
+        <a href="#" class="btn btn-outline">Lihat Kurikulum</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="number">500+</div>
+          <div class="label">Alumni</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">92%</div>
+          <div class="label">Hired</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">4.9★</div>
+          <div class="label">Rating</div>
+        </div>
+        <div class="stat-box">
+          <div class="number">50+</div>
+          <div class="label">Partner</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES ==================== -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <div class="section-label">Kenapa Codecamp?</div>
+      <h2 class="section-title">Semua yang Kamu Butuhkan untuk Sukses</h2>
+      <p class="section-desc">
+        Kami tidak hanya mengajarkan coding — kami mempersiapkan kamu
+        untuk dunia kerja nyata.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3 class="feature-title">Kurikulum Industri</h3>
+        <p class="feature-desc">
+          Dibuat bersama 50+ perusahaan tech terkemuka. Kamu belajar
+          apa yang benar-benar dipakai di dunia kerja, bukan teori belaka.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👨‍💻</div>
+        <h3 class="feature-title">Mentor Praktisi</h3>
+        <p class="feature-desc">
+          Belajar langsung dari engineer yang aktif bekerja di Tokopedia,
+          Gojek, Traveloka, dan startup unicorn lainnya.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏗️</div>
+        <h3 class="feature-title">Project Nyata</h3>
+        <p class="feature-desc">
+          Bangun 5+ project portofolio yang bisa langsung kamu tunjukkan
+          saat interview kerja. Bukan project tutorial biasa!
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💼</div>
+        <h3 class="feature-title">Job Placement</h3>
+        <p class="feature-desc">
+          Tim karir kami membantu kamu dari pembuatan CV, prep interview,
+          hingga koneksi langsung ke hiring manager perusahaan partner.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3 class="feature-title">Akses Seumur Hidup</h3>
+        <p class="feature-desc">
+          Materi terus diperbarui sesuai perkembangan industri. Sekali
+          bayar, akses selamanya termasuk update kurikulum.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3 class="feature-title">Komunitas Alumni</h3>
+        <p class="feature-desc">
+          Bergabung dengan 500+ alumni yang aktif saling membantu,
+          berbagi lowongan, dan berkolaborasi dalam proyek.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING ==================== -->
+  <section class="pricing" id="pricing">
+    <div class="section-header">
+      <div class="section-label">Pilih Paketmu</div>
+      <h2 class="section-title">Investasi Terbaik untuk Karirmu</h2>
+      <p class="section-desc">
+        Pilih paket yang sesuai kebutuhanmu. Semua paket sudah termasuk
+        akses ke seluruh materi dan komunitas alumni.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- STARTER -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="amount">Rp 2,5jt</span>
+          <span class="period"> / bulan</span>
+        </div>
+        <p class="plan-desc">Cocok untuk kamu yang baru mulai belajar coding dari nol.</p>
+        <ul class="plan-features">
+          <li>Akses semua materi dasar</li>
+          <li>Forum tanya jawab komunitas</li>
+          <li>5 project mini</li>
+          <li>Sertifikat penyelesaian</li>
+        </ul>
+        <a href="#" class="btn btn-outline" style="width:100%; text-align:center; display:block;">Pilih Starter</a>
+      </div>
+
+      <!-- PRO (FEATURED) -->
+      <div class="pricing-card featured">
+        <div class="plan-badge">🔥 Paling Populer</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">
+          <span class="amount">Rp 4,5jt</span>
+          <span class="period"> / bulan</span>
+        </div>
+        <p class="plan-desc">Untuk kamu yang serius ingin berkarir sebagai full stack developer.</p>
+        <ul class="plan-features">
+          <li>Semua fitur Starter</li>
+          <li>Sesi 1-on-1 dengan mentor (4x/bulan)</li>
+          <li>10 project portofolio nyata</li>
+          <li>Code review oleh mentor</li>
+          <li>Job placement assistance</li>
+          <li>Akses rekaman class seumur hidup</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%; text-align:center; display:block;">Pilih Pro</a>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">
+          <span class="amount">Custom</span>
+        </div>
+        <p class="plan-desc">Untuk perusahaan yang ingin upskilling tim development mereka.</p>
+        <ul class="plan-features">
+          <li>Semua fitur Pro</li>
+          <li>Private batch khusus tim</li>
+          <li>Kurikulum custom sesuai stack</li>
+          <li>Dedicated account manager</li>
+          <li>Progress tracking per anggota</li>
+        </ul>
+        <a href="#" class="btn btn-outline" style="width:100%; text-align:center; display:block;">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <div class="section-label">Kata Alumni</div>
+      <h2 class="section-title">Mereka Sudah Membuktikannya</h2>
+      <p class="section-desc">
+        Lebih dari 500 alumni Codecamp kini bekerja di perusahaan
+        tech terkemuka di Indonesia dan luar negeri.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">
+          Dari lulusan jurusan non-IT, sekarang saya jadi Frontend Developer
+          di Tokopedia. Program Codecamp benar-benar mengubah hidup saya.
+          Mentor yang berpengalaman dan kurikulum yang up-to-date sangat membantu.
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#8B5CF6;">A</div>
+          <div>
+            <div class="author-name">Andi Wijaya</div>
+            <div class="author-role">Frontend Developer · Tokopedia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">
+          Dalam 3 bulan, saya belajar lebih banyak daripada 4 tahun kuliah.
+          Project portofolio yang kita buat langsung nyata dan bisa
+          dipresentasikan ke interviewer. Worth every penny!
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#10B981;">B</div>
+          <div>
+            <div class="author-name">Budi Santoso</div>
+            <div class="author-role">Fullstack Engineer · Gojek</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">
+          Yang paling saya suka adalah komunitas alumninya. Setelah lulus,
+          saya tetap aktif di grup dan dapat referral kerja dari senior alumni.
+          Jaringan ini tak ternilai harganya!
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#F59E0B;">C</div>
+          <div>
+            <div class="author-name">Citra Dewi</div>
+            <div class="author-role">Backend Developer · Traveloka</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <!-- KOLOM 1: Brand -->
+      <div class="footer-brand">
+        <a href="#" class="logo">code<span>camp</span></a>
+        <p>
+          Bootcamp coding terpercaya untuk melahirkan generasi
+          developer Indonesia yang siap bersaing di level global.
+        </p>
+      </div>
+
+      <!-- KOLOM 2: Program -->
+      <div class="footer-col">
+        <h4>Program</h4>
+        <ul>
+          <li><a href="#">Full Stack Web</a></li>
+          <li><a href="#">Frontend React</a></li>
+          <li><a href="#">Backend Node.js</a></li>
+          <li><a href="#">Data Engineering</a></li>
+        </ul>
+      </div>
+
+      <!-- KOLOM 3: Perusahaan -->
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Tim Mentor</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- KOLOM 4: Dukungan -->
+      <div class="footer-col">
+        <h4>Dukungan</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Kontak</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+      <p>© 2026 Codecamp. All rights reserved. · Batch 1 Full Stack Web Developer</p>
+      <div class="social-links">
+        <a href="#" class="social-link">𝕏</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">▶</a>
+        <a href="#" class="social-link">📷</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
